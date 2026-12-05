@@ -1,0 +1,18 @@
+{
+  "name": "Achados e Perdidos · PUC-SP Monte Alegre",
+  "short_name": "Achados PUC",
+  "description": "Consulta e registro de objetos encontrados no Campus Monte Alegre.",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F7FA",
+  "theme_color": "#005A8C",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
