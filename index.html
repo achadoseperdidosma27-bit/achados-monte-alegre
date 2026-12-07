@@ -18,21 +18,22 @@
   #app.pronto { opacity: 1; }
   #espera { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #005A8C; color: #fff; text-align: center; padding: 24px; transition: opacity .45s ease, visibility .45s; }
   #espera.sai { opacity: 0; visibility: hidden; }
-  .anel { position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
-  .anel::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 5px solid rgba(255,255,255,.18); border-top-color: #F0C000; animation: gira 1s linear infinite; }
-  .anel img { width: 84px; height: 84px; border-radius: 22px; animation: roda 2.2s cubic-bezier(.65,0,.35,1) infinite; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .palco { perspective: 700px; width: 150px; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .cubo { position: relative; width: 72px; height: 72px; transform-style: preserve-3d; animation: gira3d 3.2s linear infinite; }
+  .cubo i { position: absolute; inset: 0; border: 5px solid #F0C000; border-radius: 9px; box-sizing: border-box; background: transparent; }
+  .sombra { width: 84px; height: 12px; border-radius: 50%; background: rgba(0,0,0,.28); margin-top: 26px; animation: sombra 1.3s ease-in-out infinite alternate; }
   #espera b { font-size: 20px; }
   #espera span { font-size: 14px; color: #cfe3f1; margin-top: -14px; }
   #espera a { display: none; background: #F0C000; color: #0F2233; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 700; }
   #espera.lento a { display: inline-block; }
-  @keyframes gira { to { transform: rotate(360deg); } }
-  @keyframes roda { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(.9); } 100% { transform: rotate(360deg) scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .anel img, .anel::before { animation: none; } }
+  @keyframes gira3d { 0% { transform:translateY(0) rotateX(12deg) rotateY(0) rotateZ(0) } 25% { transform:translateY(-8px) rotateX(32deg) rotateY(90deg) rotateZ(10deg) } 50% { transform:translateY(0) rotateX(-18deg) rotateY(180deg) rotateZ(0) } 75% { transform:translateY(-8px) rotateX(32deg) rotateY(270deg) rotateZ(-10deg) } 100% { transform:translateY(0) rotateX(12deg) rotateY(360deg) rotateZ(0) }  } 
+  @keyframes sombra { from { transform: scaleX(1); opacity: .9; } to { transform: scaleX(.55); opacity: .5; } }
+  @media (prefers-reduced-motion: reduce) { .cubo, .sombra { animation: none; } }
 </style>
 </head>
 <body>
 <div id="espera" role="status" aria-label="Carregando">
-  <div class="anel"><img src="/icon-192.png" alt=""></div>
+  <div class="palco"><div class="cubo"><i style="transform:rotateY(0deg) translateZ(36px)"></i><i style="transform:rotateY(90deg) translateZ(36px)"></i><i style="transform:rotateY(180deg) translateZ(36px)"></i><i style="transform:rotateY(-90deg) translateZ(36px)"></i><i style="transform:rotateX(90deg) translateZ(36px)"></i><i style="transform:rotateX(-90deg) translateZ(36px)"></i></div><div class="sombra"></div></div>
   <b>Achados e Perdidos</b>
   <span>PUC-SP · Campus Monte Alegre</span>
   <a id="direto" href="#">Abrir o app</a>
